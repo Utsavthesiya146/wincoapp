@@ -5,7 +5,7 @@
     <key>destination</key>
     <string>export</string>
     <key>method</key>
-    <string>app-store</string>
+    <string>app-store-connect</string>
     <key>teamID</key>
     <string>VX698YBG86</string>
     <key>signingStyle</key>
@@ -23,3 +23,4 @@
     <true/>
 </dict>
 </plist>
+

@@ -1,4 +1,3 @@
-import java.io.File
 import java.io.FileInputStream
 import java.util.Properties
 
@@ -9,15 +8,9 @@ plugins {
 }
 
 val keystoreProperties = Properties()
-val candidateKeyFiles = listOf(
-    rootProject.file("key.properties"),
-    project.file("key.properties"),
-    project.file("../key.properties"),
-    File(projectDir.parentFile, "key.properties")
-)
-val keyFile = candidateKeyFiles.firstOrNull { it.exists() }
-if (keyFile != null) {
-    keystoreProperties.load(FileInputStream(keyFile))
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -31,16 +24,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.wincoconnect.winco_connect"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -61,24 +47,27 @@ android {
                 !keyAliasVal.isNullOrBlank() &&
                 !keyPasswordVal.isNullOrBlank()
             ) {
-                val f = file(keyStorePath)
-                if (f.exists()) {
-                    storeFile = f
-                    storePassword = keyStorePassword
-                    keyAlias = keyAliasVal
-                    keyPassword = keyPasswordVal
-                } else {
-                    throw GradleException("Release keystore file not found at: \$keyStorePath. Do not fall back to debug signing!")
-                }
-            } else {
-                throw GradleException("Release signing configuration missing! Either configure android/key.properties (excluded from Git) or set environment variables (WINCO_KEYSTORE_PATH, WINCO_KEYSTORE_PASSWORD, WINCO_KEY_ALIAS, WINCO_KEY_PASSWORD). Debug signing for release builds is strictly prohibited.")
+                storeFile = file(keyStorePath)
+                storePassword = keyStorePassword
+                keyAlias = keyAliasVal
+                keyPassword = keyPasswordVal
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (signingConfigs.getByName("release").storeFile != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }

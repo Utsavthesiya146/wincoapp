@@ -1,18 +1,3 @@
-# Local credentials and test secrets
-.env
-.env.*
-*.local.json
-test_credentials.*
-local_credentials.json
-test_credentials.json
-secrets/
-key.properties
-**/key.properties
-*.keystore
-**/*.keystore
-*.jks
-**/*.jks
-
 # Miscellaneous
 *.class
 *.log
@@ -38,15 +23,6 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
-# Android Studio and Gradle build artifacts
-.gradle/
-**/android/.gradle/
-android/build/
-**/android/build/
-/android/app/debug
-/android/app/profile
-/android/app/release
-
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
@@ -54,9 +30,23 @@ android/build/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-build/
-**/build/
+/build/
 /coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/key.properties
+/android/*.jks
+/android/**/*.jks
+/release_outputs/
 
 # Widget Preview related
 .widget_preview/
