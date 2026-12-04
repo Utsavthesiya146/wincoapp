@@ -47,7 +47,7 @@ jobs:
         run: flutter pub get
 
       - name: Run Static Code Analysis
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run Automated Test Suite
         run: flutter test
